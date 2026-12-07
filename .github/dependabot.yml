@@ -16,8 +16,8 @@ updates:
   - package-ecosystem: "docker"
     directory: "/base.alpine"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
   - package-ecosystem: "docker"
     directory: "/build.go"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
