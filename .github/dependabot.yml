@@ -21,3 +21,8 @@ updates:
     directory: "/build.go"
     schedule:
       interval: "weekly"
+    # go minor bumps are done by hand with the tool versions; without this a pending minor
+    # update hides every patch on the current line
+    ignore:
+      - dependency-name: "golang"
+        update-types: ["version-update:semver-minor"]

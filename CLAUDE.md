@@ -59,5 +59,12 @@ Go build image version is controlled by env vars in `build.go/Dockerfile`:
 - `GOLANGCI` - golangci-lint version
 - `GORELEASER` - goreleaser version
 - `GOVERALLS`, `STATIK` - other tool versions
-- Base Go version in FROM directive, pinned to the full patch release (e.g., `golang:1.27.4-alpine`); Dependabot checks the
-  `build.go` and `base.alpine` parents weekly and proposes the next release as a PR
+- Base Go version in FROM directive (e.g., `golang:1.27.4-alpine`)
+
+Both parents, `golang` in `build.go` and `alpine` in `base.alpine`, are pinned to the full patch release; never bump one to a
+floating tag such as `alpine:3.25`, or Dependabot stops seeing its patch releases. Dependabot checks both weekly and
+proposes the latest eligible release as a PR: Go patches only (minor bumps are done by hand with the tools), Alpine patches
+and minors.
+
+Before pushing a release tag, make sure the tagged commit carries the intended pins, merging any open Dependabot parent
+bump first: a tag builds exactly the pinned versions, so `:latest` does not pick up a newer patch on its own.
