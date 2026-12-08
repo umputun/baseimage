@@ -59,7 +59,7 @@ Go build image version is controlled by env vars in `build.go/Dockerfile`:
 - `GOLANGCI` - golangci-lint version
 - `GORELEASER` - goreleaser version
 - `GOVERALLS`, `STATIK` - other tool versions
-- Base Go version in FROM directive (e.g., `golang:1.27.4-alpine`)
+- Base Go version in FROM directive (e.g., `golang:1.27.5-alpine`)
 
 Both parents, `golang` in `build.go` and `alpine` in `base.alpine`, are pinned to the full patch release; never bump one to a
 floating tag such as `alpine:3.25`, or Dependabot stops seeing its patch releases. Dependabot checks both weekly and
